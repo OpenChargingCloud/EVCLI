@@ -31,6 +31,7 @@ using cloud.charging.open.EV.ISO15118;
 using cloud.charging.open.protocols.WWCP.Node.CommandLine;
 using cloud.charging.open.protocols.WWCP.Node.Certificates;
 using cloud.charging.open.protocols.WWCP.Node.Configuration;
+using cloud.charging.open.protocols.WWCP.Node.Systemd;
 
 #endregion
 
@@ -188,7 +189,20 @@ namespace cloud.charging.open.EV
                                     .. NodeUsage.Switch("--pause-resume",               "both halves in one run: charge, pause, reconnect, rejoin"),
                                     ""
 
-                                ]
+                                ],
+
+            // Under systemd every node is held to AF_INET, AF_INET6, AF_UNIX and
+            // AF_NETLINK, without a capability; a vehicle that finds a real
+            // station pairs over SLAC and joins a coupler's bus in frames of
+            // its own, which that refuses.
+            ServiceNeeds:       new ServiceNeeds(
+                                    "SLAC, EtherType 0x88E1, and the 10BASE-T1S bus of a megawatt coupler are Ethernet " +
+                                    "frames of their own, sent and received over AF_PACKET with CAP_NET_RAW. Without a " +
+                                    "powerline modem or a T1S adapter - with --slac-peer and --t1s-transport udp - the " +
+                                    "vehicle needs neither, and AF_PACKET and CAP_NET_RAW may be taken out again.",
+                                    AddressFamilies:  [ "AF_PACKET" ],
+                                    Capabilities:     [ "CAP_NET_RAW" ]
+                                )
 
         );
 

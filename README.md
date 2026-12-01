@@ -366,6 +366,33 @@ there, the administrators included. WinSCP and FileZilla come in the same way.
 **SSH server** page, switches it off; `--no-ssh` switches off the SSH server,
 and SFTP with it.
 
+### Running under systemd
+
+On Linux the vehicle runs as a systemd service as every node of WWCP_Node
+does - see "Running under systemd" in `libs/WWCP_Node/README.md`: no prompt
+at the console and its command line over SSH alone, `Type=notify` with
+`READY=1` once it listens, the watchdog where the unit asks for one, a log
+for the journal, and what it keeps in `/var/lib/evcli`. `--systemd-unit`
+writes the unit, with the rest of the command line as it starts the vehicle:
+
+```
+dotnet publish EVCLI --configuration Release --runtime linux-x64 --output /opt/evcli
+/opt/evcli/EVCLI --systemd-unit --any --interface eth1 --authorize-ssh-key root=/etc/evcli/you.pub > /etc/systemd/system/evcli.service
+mkdir -p /etc/evcli; cp you.pub /etc/evcli/
+systemctl daemon-reload
+systemctl enable --now evcli
+journalctl -u evcli -f
+ssh -p 22347 root@127.0.0.1
+```
+
+Every other node's unit allows `AF_INET`, `AF_INET6`, `AF_UNIX` and
+`AF_NETLINK` and no capability. The vehicle's allows `AF_PACKET` and grants
+`CAP_NET_RAW` beside them, and says why in a comment: SLAC, EtherType 0x88E1,
+and the 10BASE-T1S bus of a megawatt coupler are Ethernet frames of its own,
+which it sends and receives itself. A vehicle without a powerline modem or a
+T1S adapter - `--slac-peer` and `--t1s-transport udp` - needs neither, and
+both may be taken out of the unit again.
+
 ### Certificates
 
 Everything this vehicle believes, everything it presents and every server it
