@@ -376,10 +376,10 @@ watchdog where the unit asks for one, and with a log for the journal. What it
 keeps goes into `/var/lib/evcli`. `--systemd-unit` writes the unit:
 
 ```
-/opt/evcli/EVCLI --systemd-unit --authorize-ssh-key root=/etc/evcli/you.pub | sudo tee /etc/systemd/system/evcli.service
+/opt/evcli/cloud.charging.open.EV --systemd-unit --authorize-ssh-key root=/etc/evcli/you.pub | sudo tee /etc/systemd/system/evcli.service
 ```
 
-**[RunningUnderSystemd.md](RunningUnderSystemd.md)** covers the whole way, step
+**[docs/systemd.md](docs/systemd.md)** covers the whole way, step
 by step. It goes from `dotnet publish` to `/opt/evcli`, through the unit,
 signing in and the journal, to updating, removing it, and what the journal says
 when something is wrong.
@@ -491,7 +491,7 @@ without rebuilding the C# side.
 | `libs/EV/EVTests/` | what the configuration may say, and what it may not, what the command line answers - and, through WWCP_Node's conformance suite, what every node has to answer |
 | `libs/WWCP_ISO15118/` | the protocol: SDP, SLAC, the 10BASE-T1S bus, V2GTP, the EXI codec, the session state machines |
 | `LinuxTestEnvironment.md` | two virtual machines and two bridges, for a session over a wire rather than over loopback |
-| `RunningUnderSystemd.md` | the vehicle installed as a systemd service, from publishing it to removing it again |
+| `docs/systemd.md` | the vehicle installed as a systemd service, from publishing it to removing it again |
 | `.github/workflows/` | what runs on every push, and what runs at night |
 
 This program is the switches a vehicle is started with, and nothing else.

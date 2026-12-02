@@ -6,7 +6,7 @@ and spoken to over SSH and its web interface rather than at a console.
 
 What the vehicle does when systemd starts it is what every node of WWCP_Node
 does, and is explained under "Running under systemd" in
-[`libs/WWCP_Node/README.md`](libs/WWCP_Node/README.md). In short:
+[`libs/WWCP_Node/README.md`](../libs/WWCP_Node/README.md). In short:
 
 - **No prompt at the console.** Its command line is served over SSH alone.
 - **`Type=notify`.** `systemctl start` returns once the vehicle listens, not
@@ -48,7 +48,7 @@ executable - a copy from Windows loses the bit:
 ```
 sudo mkdir -p /opt/evcli
 sudo cp -r publish/evcli/. /opt/evcli/
-sudo chmod +x /opt/evcli/EVCLI
+sudo chmod +x /opt/evcli/cloud.charging.open.EV
 ```
 
 `/opt/evcli` is only read. Under systemd nothing below it is written - the
@@ -77,7 +77,7 @@ with the rest of the command line - whatever you would have typed to start the
 vehicle yourself:
 
 ```
-/opt/evcli/EVCLI --systemd-unit --authorize-ssh-key root=/etc/evcli/you.pub | sudo tee /etc/systemd/system/evcli.service
+/opt/evcli/cloud.charging.open.EV --systemd-unit --authorize-ssh-key root=/etc/evcli/you.pub | sudo tee /etc/systemd/system/evcli.service
 ```
 
 What you might add to that command line:
@@ -164,7 +164,7 @@ sudo systemctl stop evcli
 sudo rm -rf /opt/evcli
 sudo mkdir -p /opt/evcli
 sudo cp -r publish/evcli/. /opt/evcli/
-sudo chmod +x /opt/evcli/EVCLI
+sudo chmod +x /opt/evcli/cloud.charging.open.EV
 sudo systemctl start evcli
 ```
 
