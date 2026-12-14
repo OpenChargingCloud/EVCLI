@@ -292,9 +292,12 @@ __pycache__/
 # same way. The public keys allowed to sign in live below /accounts/ already.
 /ssh/
 
-# What a running charging station is configured as: its name servers, its time
-# server and its EVSEs. A property of this particular installation, not of the
-# source.
+# Local AI/editor worktree state, so it does not mark every build "-dirty".
+/.claude/
+
+# What a running electric vehicle is configured as: its name servers, its time
+# servers, its battery, its link and its session. A property of this particular
+# installation, not of the source.
 configuration.json
 
 # What each server this vehicle connects to was last believed with: the

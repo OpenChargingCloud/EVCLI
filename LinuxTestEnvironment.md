@@ -17,8 +17,8 @@ The following linux script will set up a Linux KVM virtual machine with two netw
 The install image will be **Debian GNU/Linux** booted from a minimal CD image. When you install Debian it is needed to set the `bootindex` correctly (1 vs. 2 qcow2 image vs. 2 vs. 1 for the virtual CD drive). It is also
 recommended to disable the second network interface within the script while installing.
 
-You can access the VM via `telnet 127.0.0.1 4100`, or via `vncviewer 127.0.0.1::6000`.    
-During Debian GNU/Linux installation is is recommended to use *vnc*.
+You can access the VM via `telnet 127.0.0.1 4100`, or via `vncviewer 127.0.0.1::6000`.
+During Debian GNU/Linux installation it is recommended to use *vnc*.
 
 ```
 #!/bin/bash
@@ -27,7 +27,7 @@ set -euo pipefail
 NAME=ev
 BASE=/home/KVMGuests/${NAME}
 
-# pro VM eindeutig halten
+# keep unique per VM
 VNC_DISPLAY=100          # 127.0.0.1:5900+DISPLAY
 SERIAL_PORT=4100
 MAC0=00:23:05:42:01:00
@@ -75,7 +75,7 @@ qemu-system-x86_64 \
 3. Deselect everything except `Standard Tools`, select `SSH server`
 4. `vncviewer 127.0.0.1::6000`
 5. `apt install joe mc sudo net-tools git tcpdump screen`
-6. `joe /etc/sudoers` add: `ahzf    ALL=(ALL:ALL) NOPASSWD: ALL`, or which user you prefer :)
+6. `joe /etc/sudoers` add: `<your-user>    ALL=(ALL:ALL) NOPASSWD: ALL`, for the user you prefer :)
 7. https://learn.microsoft.com/en-us/dotnet/core/install/linux-debian?tabs=dotnet11
 8. `apt install -y curl ca-certificates unzip gnupg`
 9. `curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -`
@@ -87,6 +87,9 @@ qemu-system-x86_64 \
 We use two Linux virtual Ethernet bridges, one for management traffic and another one for the simulated ISO 15118 charging cable. As ISO 15118 is **IPv6-only** we do not configure any IPv4 for it. We also do not add the host machine to this Ethernet network. So for ISO 15118 CCS (Combined Charging System) this network will always just have two hosts - the EV and the charging station (EVSE). In contrast to this for ISO 15118 MCS (MegaWatt Charging) there might be additional hosts within this network.
 
 ```
+# On the host, install `bridge-utils` and `net-tools` if using `brctl`/`ifconfig` below
+# (alternatively configure the bridges with `iproute2`, i.e. `ip link`).
+
 # The primary management network interface
 auto br1
 iface br1 inet static
@@ -112,8 +115,6 @@ iface br2 inet6 manual
         post-down       /sbin/brctl delbr br2
 
         up              /bin/echo "0" > /sys/class/net/br2/bridge/multicast_snooping
-        up              /bin/echo "1" > /proc/sys/net/ipv4/ip_forward
-        up              /bin/echo "1" > /proc/sys/net/ipv6/conf/all/forwarding
         up              /bin/echo "1" > /proc/sys/net/ipv6/conf/br2/disable_ipv6
 ```
 

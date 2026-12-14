@@ -12,10 +12,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="EVCLITests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\libs\EV\EV\EV.csproj" />
-    <ProjectReference Include="..\libs\Styx\Styx\Styx.csproj" />
-    <ProjectReference Include="..\libs\Hermod\Hermod\Hermod.csproj" />
-    <ProjectReference Include="..\libs\Norn\Norn\Norn.csproj" />
     <ProjectReference Include="..\libs\WWCP_ISO15118\WWCP_ISO15118_NetworkInterfaces\WWCP_ISO15118_NetworkInterfaces.csproj" />
     <ProjectReference Include="..\libs\WWCP_ISO15118\WWCP_ISO15118_SDP\WWCP_ISO15118_SDP.csproj" />
   </ItemGroup>

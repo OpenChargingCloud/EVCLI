@@ -52,4 +52,5 @@
     <Project Path="libs/Urdr/UrdrTests/UrdrTests.csproj" />
   </Folder>
   <Project Path="EVCLI/EVCLI.csproj" />
+  <Project Path="EVCLITests/EVCLITests.csproj" />
 </Solution>

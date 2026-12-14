@@ -27,8 +27,10 @@ plain TCP or TLS, EIM or Plug & Charge.
 Every request that goes out and every answer that comes in appears in the log
 while it happens, so the **Logs** page shows the exchange itself rather than
 only its outcome. `--sdp`, `--slac`, `--t1s` and `--charge` do the same things
-once at a start, from the console, and `discover` does it again whenever you
-type it at the vehicle's prompt.
+once at a start, from the console (add `--once` to exit afterwards with code 0
+on success and 1 on failure), and `discover`, `plugIn`, `unplug`, `charge`,
+`stop` and `status` do them whenever you type them at the vehicle's prompt or
+over SSH.
 
 A vehicle is not a station turned around. A station runs a loop: it listens,
 and answers whoever plugs in. A vehicle's flow has a beginning and an end —
@@ -90,7 +92,8 @@ dotnet build EVCLI.slnx
 dotnet run --project EVCLI
 ```
 
-The build needs the .NET 11 SDK and Node.js 22.15 or newer. `dotnet build
+The build needs the .NET 11 SDK and Node.js 22.15 or newer (22.18+ or 24.x for
+running the frontend's TypeScript tests directly). `dotnet build
 -p:SkipFrontendBuild=true` leaves the npm step out and reuses whatever is in
 `libs/EV/EV/Frontend/dist`.
 
@@ -483,6 +486,7 @@ without rebuilding the C# side.
 | | |
 |---|---|
 | `EVCLI/` | the command line: the vehicle's own switches, and its lines of what the console says at a start |
+| `EVCLITests/` | tests for EVCLI's switches, number and duration parsing, usage, banner formatting and startup outcomes |
 | `libs/EV/EV/` | the vehicle itself - its configuration, its log, its JSON API, its web interface |
 | `libs/EV/EV/CommandLine/` | what can be typed at the running vehicle, at the console and over SSH - one file per command |
 | `libs/EV/EV/Frontend/` | the web interface: TypeScript and SCSS, bundled by webpack |
@@ -492,6 +496,7 @@ without rebuilding the C# side.
 | `libs/WWCP_ISO15118/` | the protocol: SDP, SLAC, the 10BASE-T1S bus, V2GTP, the EXI codec, the session state machines |
 | `LinuxTestEnvironment.md` | two virtual machines and two bridges, for a session over a wire rather than over loopback |
 | `docs/systemd.md` | the vehicle installed as a systemd service, from publishing it to removing it again |
+| `tools/smoke-test.sh` | the startup smoke test shared by both GitHub workflows |
 | `.github/workflows/` | what runs on every push, and what runs at night |
 
 This program is the switches a vehicle is started with, and nothing else.

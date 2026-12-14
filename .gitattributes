@@ -1,0 +1,4 @@
+# Ensure shell scripts always use LF so they run cleanly on Linux, even when
+# edited or checked out on Windows.
+* text=auto
+*.sh text eol=lf
