@@ -207,7 +207,7 @@ jobs:
             echo '### Frontend (npm audit)'
             echo
             echo '```'
-            npm --prefix libs/EV/EV/Frontend audit --omit=none 2>&1 | tail -60
+            npm --prefix libs/EV/EV/Frontend audit 2>&1 | tail -60
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit 0

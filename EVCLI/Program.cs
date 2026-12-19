@@ -1393,31 +1393,14 @@ namespace cloud.charging.open.EV
         /// </summary>
         internal static String PairOutcome(JObject Pairing)
 
-            => Pairing.Value<String>("outcome") switch {
-                   "paired"          => String.Create(CultureInfo.InvariantCulture,
-                                                      $"paired with {Pairing.Value<String>("peer")} in {Pairing.Value<Double>("elapsed_ms"):F0} ms, " +
-                                                      $"network {Pairing.Value<String>("nid")}"),
-                   "notConfigured"   => "no peer configured - give --slac-peer <host:port>",
-                   "cancelled"       => "cancelled",
-                   _                 => Pairing.Value<String>("error") ?? "the pairing failed - see the log"
-               };
+            => PairCommand.Outcome(Pairing);
 
         /// <summary>
         /// How joining the coupler's bus went, in one line.
         /// </summary>
         internal static String AttachOutcome(JObject Attachment)
 
-            => Attachment.Value<String>("outcome") switch {
-                   "attached"        => String.Create(CultureInfo.InvariantCulture,
-                                                      $"on the bus as node {Attachment.Value<Int32>("nodeId")} over {Attachment.Value<String>("medium")} " +
-                                                      $"in {Attachment.Value<Double>("elapsed_ms"):F0} ms, " +
-                                                      $"{Attachment.Value<Int32>("weight")} opportunit{(Attachment.Value<Int32>("weight") == 1 ? "y" : "ies")} per cycle, " +
-                                                      $"coordinator {Attachment.Value<String>("coordinator")}"),
-                   "notConfigured"   => "no transport configured - give --t1s-transport <kind> or --t1s-bus <group:port>",
-                   "declined"        => Attachment.Value<String>("reason") ?? "no bus to join here",
-                   "cancelled"       => "cancelled",
-                   _                 => Attachment.Value<String>("error") ?? "joining the bus failed - see the log"
-               };
+            => T1SCommand.Outcome(Attachment);
 
         /// <summary>
         /// Whether a start action ended in its expected success outcome, for

@@ -28,9 +28,9 @@ Every request that goes out and every answer that comes in appears in the log
 while it happens, so the **Logs** page shows the exchange itself rather than
 only its outcome. `--sdp`, `--slac`, `--t1s` and `--charge` do the same things
 once at a start, from the console (add `--once` to exit afterwards with code 0
-on success and 1 on failure), and `discover`, `plugIn`, `unplug`, `charge`,
-`stop` and `status` do them whenever you type them at the vehicle's prompt or
-over SSH.
+on success and 1 on failure), and `discover`, `pair`, `t1s`, `plugIn`, `unplug`,
+`charge`, `stop` and `status` do them whenever you type them at the vehicle's
+prompt or over SSH.
 
 A vehicle is not a station turned around. A station runs a loop: it listens,
 and answers whoever plugs in. A vehicle's flow has a beginning and an end —
