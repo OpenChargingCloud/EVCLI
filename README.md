@@ -492,6 +492,7 @@ without rebuilding the C# side.
 | `libs/EV/EV/Frontend/` | the web interface: TypeScript and SCSS, bundled by webpack |
 | `libs/WWCP_Node/` | what every one of these programs shares: the configuration file, the log, name resolution and the time, the certificate store, who may sign in, the command line over SSH, and the switches, the usage and the banner every node has |
 | `libs/WWCP_Core/` | of it only `WWCP_CoreData`, which WWCP_Node builds on: messages, signatures and the networking node, and what connections over WebSockets and SSH are made of |
+| `libs/COSE.NET/`, `libs/MetrologicalCBOR.NET/`, `libs/TOTP.NET/` | what WWCP_Core, Styx and Hermod take from beside themselves: signatures, CBOR with units, one-time passwords |
 | `libs/EV/EVTests/` | what the configuration may say, and what it may not, what the command line answers - and, through WWCP_Node's conformance suite, what every node has to answer |
 | `libs/WWCP_ISO15118/` | the protocol: SDP, SLAC, the 10BASE-T1S bus, V2GTP, the EXI codec, the session state machines |
 | `LinuxTestEnvironment.md` | two virtual machines and two bridges, for a session over a wire rather than over loopback |

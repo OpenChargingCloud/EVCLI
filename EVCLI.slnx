@@ -38,10 +38,16 @@
     <Project Path="libs/WWCP_ISO15118/WWCP_ISO15118_XMLDSig/WWCP_ISO15118_XMLDSig.csproj" />
   </Folder>
   <Folder Name="/Dependencies/Vanaheimr/">
+    <Project Path="libs/COSE.NET/COSE/COSE.csproj" />
+    <Project Path="libs/COSE.NET/COSETests/COSETests.csproj" />
     <Project Path="libs/Hermod/Hermod/Hermod.csproj" />
     <Project Path="libs/Hermod/HermodTests/HermodTests.csproj" />
+    <Project Path="libs/MetrologicalCBOR.NET/MetrologicalCBOR/MetrologicalCBOR.csproj" />
+    <Project Path="libs/MetrologicalCBOR.NET/MetrologicalCBORTests/MetrologicalCBORTests.csproj" />
     <Project Path="libs/Styx/Styx/Styx.csproj" />
     <Project Path="libs/Styx/StyxTests/StyxTests.csproj" />
+    <Project Path="libs/TOTP.NET/TOTP/TOTP.csproj" />
+    <Project Path="libs/TOTP.NET/TOTPTests/TOTPTests.csproj" />
   </Folder>
   <Folder Name="/Dependencies/Vanaheimr/Norn/">
     <Project Path="libs/Norn/Norn/Norn.csproj" />

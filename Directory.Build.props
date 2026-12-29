@@ -1,6 +1,25 @@
 <Project>
 
   <!--
+    One MetrologicalCBOR for the whole build.
+
+    Styx takes MetrologicalCBOR.NET from beside itself, which here is
+    libs/MetrologicalCBOR.NET. COSE.NET carries one as a submodule of its own,
+    and references that copy unless MetrologicalCBORProject says otherwise.
+    Built side by side, two projects would produce one assembly,
+    org.GraphDefined.Vanaheimr.MetrologicalCBOR, twice - and a CBORValue of
+    Styx's copy is no CBORValue to COSE's. So every project takes the one
+    pinned here. COSE.NET's Directory.Build.props imports this file, which is
+    how it gets there; its nested copy is checked out and left alone.
+
+    The property, not the rest of this file, is the superproject's own: the
+    provenance stamp below is the same in every repository that carries it.
+  -->
+  <PropertyGroup>
+    <MetrologicalCBORProject Condition="'$(MetrologicalCBORProject)' == ''">$(MSBuildThisFileDirectory)libs\MetrologicalCBOR.NET\MetrologicalCBOR\MetrologicalCBOR.csproj</MetrologicalCBORProject>
+  </PropertyGroup>
+
+  <!--
     Where this assembly came from, recorded while it is being built.
 
     A launcher that reads git at startup describes the working tree as it is at
@@ -10,8 +29,8 @@
     running code is the one before it. A version in a bug report that looks
     right and is wrong costs more than no version at all.
 
-    Both values are asked of git rather than written down here, so this file is
-    byte-identical in every repository that carries it and cannot name the wrong
+    Both values are asked of git rather than written down here, so this stamp
+    is byte-identical in every repository that carries it and cannot name the wrong
     one - including for a project that reaches it from a repository of its own,
     further down, which has no such file yet.
 

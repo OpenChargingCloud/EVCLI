@@ -23,6 +23,7 @@ own:
 | `libs/WWCP_ISO15118/` | the protocol: SDP, SLAC, 10BASE-T1S, V2GTP, EXI, sessions |
 | `libs/WWCP_Core/` | messages, signatures and the networking node |
 | `libs/Hermod/` | HTTP, WebSocket, DNS, TLS, SSH, SMTP |
+| `libs/COSE.NET/`, `libs/MetrologicalCBOR.NET/`, `libs/TOTP.NET/` | signatures, CBOR with units, one-time passwords: what Styx and Hermod once held themselves |
 | `libs/Styx/`, `libs/Norn/`, `libs/Urdr/` | the other Vanaheimr libraries |
 
 Make a change where it belongs. A vehicle's behaviour does not go into
